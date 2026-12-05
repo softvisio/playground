@@ -42,7 +42,7 @@ components:
     enabled: true
 
   env:
-    name: playground
+    appName: playground
 
   locales:
     locales: [en-GB, en-US, uk-UA, ru-RU]
