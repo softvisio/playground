@@ -8,7 +8,6 @@ services:
     components:
       acme: false
       api: true
-      nginx: false
       playground: true
       rpc: true
       storage: true
