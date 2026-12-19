@@ -1,4 +1,4 @@
-import WebpackComponent from "@corejslib/vue-primevue/webpack-components/main";
+import WebpackComponent from "@corejslib/primevue/webpack-components/main";
 
 export default class extends WebpackComponent {
 
