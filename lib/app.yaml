@@ -11,7 +11,7 @@ environments:
       playground: true
       rpc: true
       storage: true
-      telegramSupportBot: true
+      # telegramSupportBot: true
       textSearch: true
       threads: true
       webpack: true
