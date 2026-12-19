@@ -11,7 +11,7 @@ export default {
 
     "methods": {
         async _route () {
-            return Viewport.methods._route.call( this );
+            return PrimeVueViewport.methods._route.call( this );
         },
     },
 };
