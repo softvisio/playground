@@ -3,7 +3,7 @@ dependencies:
   - "@corejslib/app-telegram"
   - "@corejslib/app-text-search"
 
-environments:
+configurations:
   default:
     requiredComponents:
       acme: false
@@ -18,7 +18,7 @@ environments:
 
     components: ~
 
-defaultEnvironmentName: default
+defaultConfigurationName: default
 
 components:
   acl:
