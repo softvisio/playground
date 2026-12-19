@@ -1,8 +1,8 @@
 <script>
-import Viewport from "#vue/viewport";
+import PrimeVueViewport from "#vue/viewport";
 
 export default {
-    "extends": Viewport,
+    "extends": PrimeVueViewport,
 
     created () {
         this.publicView = () => import( /* webpackChunkName: "public" */ "@/public.vue" );
