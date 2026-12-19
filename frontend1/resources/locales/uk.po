@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Language: uk\n"
+"PO-Revision-Date: 2026-10-07T20:28:11.607Z\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Search-Path: /src/**\n"
+
+#: ../../src/private.vue:69:79
+msgid "API status"
+msgstr "Статус API"
+
+#: ../../src/private.vue:79:79
+msgid "ExtJS charts"
+msgstr "Діаграми ExtJS"
+
+#: ../../src/private.vue:113:28
+msgid "Settings"
+msgstr "Налаштування"
+
+#: ../../src/private/amcharts.panel.vue:66:33
+msgid "Subscribed users"
+msgstr "Підписані користувачі"
+
+#: ../../src/private/amcharts.panel.vue:35:24
+#: ../../src/private/amcharts.panel.vue:60:24
+msgid "Total subscribed users"
+msgstr "Усього підписників"

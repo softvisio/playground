@@ -1,0 +1,42 @@
+{
+    "name": "@softvisio/playground-frontend1",
+    "version": "1.0.2",
+    "private": true,
+    "description": "",
+    "keywords": [],
+    "homepage": "https://softvisio.github.io/playground/",
+    "bugs": {
+        "url": "https://github.com/softvisio/playground/issues",
+        "email": "root <root@softvisio.net>"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/softvisio/playground.git",
+        "directory": "frontend"
+    },
+    "license": "Proprietary Software",
+    "author": "root <root@softvisio.net>",
+    "type": "module",
+    "imports": {
+        "#core/*": "@corejslib/core/*",
+        "#resources/*": "./resources/*",
+        "#src/*": {
+            "browser": "./src/*",
+            "node": "./src/*.js"
+        }
+    },
+    "exports": {
+        "./*": {
+            "browser": "./src/*",
+            "node": "./src/*.js"
+        }
+    },
+    "scripts": {
+        "build": "zwebpack build --mode=production",
+        "build-cordova": "zwebpack build --mode=production --cordova",
+        "start": "zwebpack dev --mode=development"
+    },
+    "devDependencies": {
+        "@corejslib/vue-primevue": "^0.0.1-alpha.0"
+    }
+}
