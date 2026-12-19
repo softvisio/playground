@@ -1,13 +1,28 @@
 <template>
-    <ext-panel layout="center">
-        <AuthPanel/>
-    </ext-panel>
+    <div class="public">
+        <div class="public-title">
+            PUBLIC
+        </div>
+
+        <router-view/>
+    </div>
 </template>
 
 <script>
-import AuthPanel from "#vue/components/authentication/panel";
-
-export default {
-    "components": { AuthPanel },
-};
+export default {};
 </script>
+
+<style scoped>
+.public {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.public-title {
+    font-size: 2rem;
+    font-weight: 600;
+}
+</style>
