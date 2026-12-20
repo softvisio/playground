@@ -56,3 +56,6 @@ components:
         channels:
           internal: { editable: true }
           push: { editable: true }
+
+  webpack:
+    historyApiFallback: true
