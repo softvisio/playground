@@ -12,12 +12,12 @@ export default [
             {
                 "path": "dashboard",
                 "name": "dashboard",
-                "component": () => import( "./private/dashboard.vue" ),
+                "component": () => import( "./private/dashboard" ),
             },
             {
                 "path": "settings",
                 "name": "settings",
-                "component": () => import( "./private/settings.vue" ),
+                "component": () => import( "./private/settings" ),
             },
         ],
     },
