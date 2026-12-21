@@ -7,6 +7,8 @@
         <div class="files">
             <ButtonComponent v-for="file of files" :key="file.name" icon="fa-solid fa-file" :label="file.name" severity="secondary" @click="openFile(file)"/>
         </div>
+
+        <ButtonComponent icon="fa-solid fa-file" label="Mask UI" @click="mask"/>
     </div>
 </template>
 
@@ -33,6 +35,14 @@ export default {
         return {
             "files": FILES,
         };
+    },
+
+    "methods": {
+        mask () {
+            this.$app.mask();
+
+            setTimeout( () => this.$app.unmask(), 5000 );
+        },
     },
 };
 </script>
