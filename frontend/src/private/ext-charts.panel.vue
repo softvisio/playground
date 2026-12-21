@@ -13,7 +13,7 @@ import ExtChartsDialog from "./ext-charts.dialog";
 export default {
     "methods": {
         async showExtChartsDialog () {
-            const cmp = await this.$mount( ExtChartsDialog );
+            const cmp = await this.$openDialog( ExtChartsDialog );
 
             cmp.ext.show();
         },

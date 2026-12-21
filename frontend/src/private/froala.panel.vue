@@ -13,7 +13,7 @@ import FroalaDialog from "./froala.dialog";
 export default {
     "methods": {
         async showFroalaDialog () {
-            const cmp = await this.$mount( FroalaDialog );
+            const cmp = await this.$openDialog( FroalaDialog );
 
             cmp.ext.show();
         },

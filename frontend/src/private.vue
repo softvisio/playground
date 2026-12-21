@@ -121,13 +121,13 @@ export default {
         },
 
         async showUsersDialog () {
-            const cmp = await this.$mount( UsersDialog );
+            const cmp = await this.$openDialog( UsersDialog );
 
             cmp.ext.show();
         },
 
         async _showAcl () {
-            const cmp = await this.$mount( AclDialog, {
+            const cmp = await this.$openDialog( AclDialog, {
                 "cache": false,
                 "props": {
                     "aclId": constants.mainAclId,
