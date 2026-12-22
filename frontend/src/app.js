@@ -11,19 +11,19 @@ export default class App extends VueExtApp {
 
         router.beforeEach( async to => {
             if ( this.user ) {
-                if ( to.meta.public ) {
-                    return "/";
+                if ( to.meta.privateRedirect ) {
+                    return to.meta.privateRedirect;
                 }
                 else {
                     return true;
                 }
             }
             else {
-                if ( to.meta.public ) {
-                    return true;
+                if ( to.meta.publicRedirect ) {
+                    return to.meta.publicRedirect;
                 }
                 else {
-                    return "/signin";
+                    return true;
                 }
             }
         } );
