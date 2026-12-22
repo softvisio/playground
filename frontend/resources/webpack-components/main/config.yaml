@@ -1,9 +1,5 @@
 env: ~
 
-build:
-  webpackDevServer:
-    historyApiFallback: true
-    historyApiBypassPatterns:
-      - /oauth
+build: ~
 
 config: ~
