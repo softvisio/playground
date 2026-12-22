@@ -1,5 +1,5 @@
 import app from "#app";
 
-await app.init();
+await app.start();
 
 app.mount();
