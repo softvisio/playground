@@ -128,7 +128,6 @@ export default {
 
         async _showAcl () {
             const cmp = await this.$openDialog( AclDialog, {
-                "cache": false,
                 "props": {
                     "aclId": constants.mainAclId,
                 },
