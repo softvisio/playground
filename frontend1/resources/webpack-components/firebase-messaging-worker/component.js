@@ -1,4 +1,4 @@
-import WebpackComponent from "@corejslib/primevue/webpack-components/firebase-messaging-worker";
+import WebpackComponent from "@corejslib/vue-primevue/webpack-components/firebase-messaging-worker";
 
 export default class extends WebpackComponent {
 
