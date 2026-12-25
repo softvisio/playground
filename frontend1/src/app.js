@@ -1,7 +1,7 @@
 import routes from "#src/routes";
-import VueExtApp from "#vue/app";
+import VueApp from "#vue/app";
 
-export default class App extends VueExtApp {
+export default class App extends VueApp {
 
     // protected
     _createRouter () {

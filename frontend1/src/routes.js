@@ -1,9 +1,10 @@
 export default [
-
-    // private section: layout with the menu and nested pages
     {
         "path": "/",
-        "component": () => import( "./private.vue" ),
+        "component": () => import( "./private" ),
+        "meta": {
+            "publicRedirect": "/signin",
+        },
         "children": [
             {
                 "path": "",
@@ -20,5 +21,12 @@ export default [
                 "component": () => import( "./private/settings" ),
             },
         ],
+    },
+    {
+        "path": "/signin",
+        "component": () => import( "#src/public" ),
+        "meta": {
+            "privateRedirect": "/",
+        },
     },
 ];
