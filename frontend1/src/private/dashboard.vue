@@ -9,6 +9,12 @@
         </div>
 
         <ButtonComponent icon="fa-solid fa-file" label="Mask UI" @click="mask"/>
+
+        <ButtonComponent icon="fa-solid fa-file" label="Alert" @click="alert"/>
+        <ButtonComponent icon="fa-solid fa-file" label="Confirm" @click="confirm"/>
+        <ButtonComponent icon="fa-solid fa-file" label="Prompt" @click="prompt"/>
+
+        <ButtonComponent icon="fa-solid fa-file" label="Toast" @click="toast"/>
     </div>
 </template>
 
@@ -41,7 +47,27 @@ export default {
         mask () {
             this.$app.mask();
 
-            setTimeout( () => this.$app.unmask(), 5000 );
+            setTimeout( () => this.$app.unmask(), 3000 );
+        },
+
+        async alert () {
+            await this.$utils.alert( "Some text" );
+        },
+
+        async confirm () {
+            const res = await this.$utils.confirm( "Some text" );
+
+            alert( res );
+        },
+
+        async prompt () {
+            const res = await this.$utils.prompt( "Some text" );
+
+            alert( res );
+        },
+
+        async toast () {
+            this.$utils.toast( "Some text" );
         },
     },
 };
