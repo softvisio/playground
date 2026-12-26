@@ -1,16 +1,8 @@
-export default [
-    {
-        "path": "/",
-        "component": () => import( "./private" ),
-        "meta": {
-            "publicRedirect": "/signin",
+export default {
+    "private": [
+        {
+            "path": "/",
+            "component": () => import( "#src/components/private.view" ),
         },
-    },
-    {
-        "path": "/signin",
-        "component": () => import( "#src/public" ),
-        "meta": {
-            "privateRedirect": "/",
-        },
-    },
-];
+    ],
+};

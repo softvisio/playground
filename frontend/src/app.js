@@ -3,31 +3,10 @@ import VueApp from "#vue/app";
 
 export default class App extends VueApp {
 
-    // protected
-    _createRouter () {
-        const router = super._createRouter();
+    // public
+    async init () {
+        await super.init();
 
-        for ( const route of routes ) router.addRoute( route );
-
-        router.beforeEach( async to => {
-            if ( this.user ) {
-                if ( to.meta.privateRedirect ) {
-                    return to.meta.privateRedirect;
-                }
-                else {
-                    return true;
-                }
-            }
-            else {
-                if ( to.meta.publicRedirect ) {
-                    return to.meta.publicRedirect;
-                }
-                else {
-                    return true;
-                }
-            }
-        } );
-
-        return router;
+        this._addRoutes( routes );
     }
 }
