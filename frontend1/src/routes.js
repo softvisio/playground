@@ -23,6 +23,9 @@ export default {
         {
             "path": "/signin",
             "component": () => import( "#src/components/public.view" ),
+            "meta": {
+                "redirectIfAuthenticated": "/",
+            },
         },
     ],
 };
