@@ -1,32 +1,31 @@
-export default [
-    {
-        "path": "/",
-        "component": () => import( "#src/components/private.view" ),
-        "meta": {
-            "publicRedirect": "/signin",
+export default {
+    "private": [
+        {
+            "path": "/",
+            "component": () => import( "#src/components/private.view" ),
+            "children": [
+                {
+                    "path": "",
+                    "redirect": "/dashboard",
+                },
+                {
+                    "path": "dashboard",
+                    "component": () => import( "#src/components/private/dashboard.view" ),
+                },
+                {
+                    "path": "settings",
+                    "component": () => import( "#src/components/private/settings.view" ),
+                },
+            ],
         },
-        "children": [
-            {
-                "path": "",
-                "redirect": "/dashboard",
+    ],
+    "public": [
+        {
+            "path": "/signin",
+            "component": () => import( "#src/components/public.view" ),
+            "meta": {
+                "privateRedirect": "/",
             },
-            {
-                "path": "dashboard",
-                "name": "dashboard",
-                "component": () => import( "#src/components/private/dashboard.view" ),
-            },
-            {
-                "path": "settings",
-                "name": "settings",
-                "component": () => import( "#src/components/private/settings.view" ),
-            },
-        ],
-    },
-    {
-        "path": "/signin",
-        "component": () => import( "#src/public" ),
-        "meta": {
-            "privateRedirect": "/",
         },
-    },
-];
+    ],
+};
