@@ -1,7 +1,7 @@
 export default [
     {
         "path": "/",
-        "component": () => import( "./private" ),
+        "component": () => import( "#src/components/private.view" ),
         "meta": {
             "publicRedirect": "/signin",
         },
@@ -13,12 +13,12 @@ export default [
             {
                 "path": "dashboard",
                 "name": "dashboard",
-                "component": () => import( "./private/dashboard" ),
+                "component": () => import( "#src/components/private/dashboard.view" ),
             },
             {
                 "path": "settings",
                 "name": "settings",
-                "component": () => import( "./private/settings" ),
+                "component": () => import( "#src/components/private/settings.view" ),
             },
         ],
     },
