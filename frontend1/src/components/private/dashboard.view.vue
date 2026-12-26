@@ -5,21 +5,21 @@
         </h2>
 
         <div class="files">
-            <ButtonComponent v-for="file of files" :key="file.name" icon="fa-solid fa-file" :label="file.name" severity="secondary" @click="openFile(file)"/>
+            <Button v-for="file of files" :key="file.name" icon="fa-solid fa-file" :label="file.name" severity="secondary" @click="openFile(file)"/>
         </div>
 
-        <ButtonComponent icon="fa-solid fa-file" label="Mask UI" @click="mask"/>
+        <Button icon="fa-solid fa-file" label="Mask UI" @click="mask"/>
 
-        <ButtonComponent icon="fa-solid fa-file" label="Alert" @click="alert"/>
-        <ButtonComponent icon="fa-solid fa-file" label="Confirm" @click="confirm"/>
-        <ButtonComponent icon="fa-solid fa-file" label="Prompt" @click="prompt"/>
+        <Button icon="fa-solid fa-file" label="Alert" @click="alert"/>
+        <Button icon="fa-solid fa-file" label="Confirm" @click="confirm"/>
+        <Button icon="fa-solid fa-file" label="Prompt" @click="prompt"/>
 
-        <ButtonComponent icon="fa-solid fa-file" label="Toast" @click="toast"/>
+        <Button icon="fa-solid fa-file" label="Toast" @click="toast"/>
     </div>
 </template>
 
 <script>
-import ButtonComponent from "primevue/button";
+import Button from "primevue/button";
 
 // XXX demo data
 const FILES = [
@@ -34,7 +34,7 @@ const FILES = [
 ];
 
 export default {
-    "components": { ButtonComponent },
+    "components": { Button },
     "inject": [ "openFile" ],
 
     data () {
