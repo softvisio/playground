@@ -19,7 +19,6 @@
 </template>
 
 <script>
-import Button from "primevue/button";
 
 // XXX demo data
 const FILES = [
@@ -34,7 +33,6 @@ const FILES = [
 ];
 
 export default {
-    "components": { Button },
     "inject": [ "openFile" ],
 
     data () {

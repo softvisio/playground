@@ -31,11 +31,7 @@
 </template>
 
 <script>
-import Drawer from "primevue/drawer";
-
 export default {
-    "components": { Drawer },
-
     provide () {
         return {
             "openFile": file => this.openFile( file ),
