@@ -1,126 +1,67 @@
 <template>
-    <div class="private">
-        <aside class="sidebar">
-            <div class="sidebar-title">
-                PRIVATE
+    <SidebarLayout class="absolute! inset-0 overflow-hidden">
+        <Sidebar id="private-sidebar" v-model:open="open">
+            <SidebarSpacer/>
+            <SidebarAside>
+                <SidebarPanel>
+                    <SidebarHeader v-if="open">
+                        <span class="px-2 text-xl font-semibold">PRIVATE</span>
+                    </SidebarHeader>
+
+                    <SidebarContent>
+                        <SidebarGroup>
+                            <SidebarGroupContent>
+                                <SidebarMenu>
+                                    <SidebarMenuItem v-for="item in MENU" :key="item.to">
+                                        <SidebarMenuButton :as="RouterLink" :isActive="$route.path.startsWith(item.to)" :to="item.to">
+                                            <i :class="item.icon"/>
+
+                                            <span>{{ l10n(item.label) }}</span>
+                                        </SidebarMenuButton>
+                                    </SidebarMenuItem>
+                                </SidebarMenu>
+                            </SidebarGroupContent>
+                        </SidebarGroup>
+                    </SidebarContent>
+                </SidebarPanel>
+            </SidebarAside>
+        </Sidebar>
+
+        <SidebarMain class="min-w-0">
+            <header class="flex items-center p-2">
+                <SidebarTrigger aria-label="Toggle sidebar" severity="secondary" target="private-sidebar" :text="true">
+                    <i class="fa-solid fa-bars"/>
+                </SidebarTrigger>
+            </header>
+
+            <div class="min-h-0 flex-1 overflow-auto p-6">
+                <router-view/>
             </div>
-
-            <nav class="sidebar-nav">
-                <router-link class="nav-link" to="/dashboard">
-                    <i class="fa-solid fa-chart-line"/>
-
-                    <span>{{ l10n("Dashboard") }}</span>
-                </router-link>
-
-                <router-link class="nav-link" to="/settings">
-                    <i class="fa-solid fa-gear"/>
-
-                    <span>{{ l10n("Settings") }}</span>
-                </router-link>
-            </nav>
-        </aside>
-
-        <main class="content">
-            <router-view/>
-        </main>
+        </SidebarMain>
 
         <Drawer v-model:visible="fileVisible" class="file-drawer" :header="file?.name" position="right">
-            <pre class="file-content">{{ file?.content }}</pre>
+            <pre class="m-0 font-mono whitespace-pre-wrap break-words">{{ file?.content }}</pre>
         </Drawer>
-    </div>
+    </SidebarLayout>
 </template>
 
-<script>
-export default {
-    provide () {
-        return {
-            "openFile": file => this.openFile( file ),
-        };
-    },
+<script setup>
+import { provide, ref } from "vue";
+import { RouterLink } from "vue-router";
 
-    data () {
-        return {
-            "file": null,
-            "fileVisible": false,
-        };
-    },
+const MENU = [
+        { "to": "/dashboard", "label": "Dashboard", "icon": "fa-solid fa-chart-line" },
+        { "to": "/settings", "label": "Settings", "icon": "fa-solid fa-gear" },
+    ],
+    open = ref( true ),
+    file = ref( null ),
+    fileVisible = ref( false );
 
-    "methods": {
+// value is { name, content }
+function openFile ( value ) {
+    file.value = value;
+    fileVisible.value = true;
+}
 
-        // file is { name, content }
-        openFile ( file ) {
-            this.file = file;
-            this.fileVisible = true;
-        },
-    },
-};
+provide( "openFile", openFile );
 </script>
-
-<style scoped>
-.private {
-    position: absolute;
-    inset: 0;
-    display: flex;
-}
-
-.sidebar {
-    display: flex;
-    flex: none;
-    flex-direction: column;
-    width: 16rem;
-    color: var(--p-text-color);
-    background: var(--p-content-background);
-    border-right: 1px solid var(--p-content-border-color);
-}
-
-.sidebar-title {
-    padding: 1.25rem 1rem;
-    font-size: 1.25rem;
-    font-weight: 600;
-}
-
-.sidebar-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 0.5rem;
-}
-
-.nav-link {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem 1rem;
-    color: inherit;
-    text-decoration: none;
-    border-radius: var(--p-content-border-radius);
-}
-
-.nav-link i {
-    width: 1.25rem;
-    text-align: center;
-}
-
-.nav-link:hover {
-    background: var(--p-content-hover-background);
-}
-
-.nav-link.router-link-active {
-    color: var(--p-highlight-color);
-    background: var(--p-highlight-background);
-}
-
-.content {
-    flex: 1;
-    min-width: 0;
-    padding: 1.5rem;
-    overflow: auto;
-}
-
-.file-content {
-    margin: 0;
-    font-family: monospace;
-    white-space: pre-wrap;
-    word-break: break-word;
-}
-</style>
